@@ -1,0 +1,57 @@
+---
+name: Ruff
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: "Python version"
+        required: false
+        type: string
+        default: "3.13"
+      working-directory:
+        description: "Directory to lint"
+        required: false
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  ruff:
+    name: Ruff
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Download central Ruff configuration
+        shell: bash
+        run: |
+          curl --fail --silent --show-error --location \
+            "https://raw.githubusercontent.com/AB-Gemeinde-Botzingen/github-workflows/main/configs/ruff.toml" \
+            --output "${RUNNER_TEMP}/ruff.toml"
+
+      - name: Run Ruff check
+        uses: astral-sh/ruff-action@v3
+        with:
+          args: >-
+            check
+            --config=${{ runner.temp }}/ruff.toml
+            ${{ inputs.working-directory }}
+
+      - name: Run Ruff format check
+        uses: astral-sh/ruff-action@v3
+        with:
+          args: >-
+            format
+            --check
+            --config=${{ runner.temp }}/ruff.toml
+            ${{ inputs.working-directory }}
