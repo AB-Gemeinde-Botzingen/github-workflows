@@ -14,6 +14,9 @@ select = [
 
 ignore = [
     "E501", # Line length handled by formatter
+    "I001", # isort: import statements are sorted by the formatter
+    "SIM103", # flake8-simplify: unnecessary comprehension
+
 ]
 
 [format]
