@@ -1,0 +1,38 @@
+---
+name: Python Compile Check
+
+on:
+  workflow_call:
+    inputs:
+      python-version:
+        description: "Python version"
+        required: false
+        type: string
+        default: "3.13"
+
+      working-directory:
+        description: "Directory containing Python code"
+        required: false
+        type: string
+        default: "."
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    name: Python Compile
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+
+      - name: Compile Python files
+        working-directory: ${{ inputs.working-directory }}
+        run: python -m compileall -q .
