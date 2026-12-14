@@ -26,7 +26,7 @@ on:
 
 jobs:
   ruff:
-    uses: DEIN-USER/github-workflows/.github/workflows/ruff.yml@main
+    uses: AB-Gemeinde-Botzingen/github-workflows/.github/workflows/ruff.yaml@main
 ```
 
 ### Custom Python version
@@ -34,7 +34,7 @@ jobs:
 ```yaml
 jobs:
   ruff:
-    uses: DEIN-USER/github-workflows/.github/workflows/ruff.yml@main
+    uses: AB-Gemeinde-Botzingen/github-workflows/.github/workflows/ruff.yaml@main
     with:
       python-version: "3.14"
 ```
@@ -44,7 +44,24 @@ jobs:
 ```yaml
 jobs:
   ruff:
-    uses: DEIN-USER/github-workflows/.github/workflows/ruff.yml@main
+    uses: AB-Gemeinde-Botzingen/github-workflows/.github/workflows/ruff.yml@main
     with:
       working-directory: "./backend"
+```
+## Compile Python
+### Usage
+Create `.github/workflows/compile.yml` in the consuming repository:
+```yaml
+---
+name: Ruff
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  ruff:
+    uses: AB-Gemeinde-Botzingen/github-workflows/.github/workflows/python-compile.yaml@main
 ```
